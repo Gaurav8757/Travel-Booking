@@ -1,0 +1,105 @@
+body {
+  background: #f8f9fa;
+}
+
+/* Stepper */
+.stepper {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+.stepper .step {
+  text-align: center;
+  flex: 1;
+  position: relative;
+}
+.stepper .step:before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -50%;
+  width: 100%;
+  height: 3px;
+  background: #d3d3d3;
+  z-index: 0;
+}
+.stepper .step:first-child:before {
+  display: none;
+}
+.stepper .step.completed:before {
+  background: #28a745;
+}
+.stepper .step.before-active:before {
+  background: #28a745;
+}
+.stepper .circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffffec;
+  color: rgb(136, 136, 136);
+  border: 1px solid rgb(190, 190, 190);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.step.completed .stepper.step .circle {
+  background: #198754 !important; /* green */
+  color: wheat;
+}
+.step.active .circle {
+  background: #0d6efd !important; /* blue */
+  color: wheat;
+  border: none;
+}
+
+/* Tab Styling */
+.nav-tabs {
+  border-bottom: 2px solid #bebebe;
+}
+.nav-tabs .nav-link {
+  color: #666;
+  border: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link.active {
+  color: white;
+  background-color: #0d6efd;
+  border: none;
+}
+.tab-pane {
+  animation: fadeIn 0.3s ease;
+}
+
+.badge {
+  letter-spacing: 0.1rem;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ACTIVE STEP (Blue) */
+.stepper .circle.active {
+  background: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+/* COMPLETED STEPS (Green) */
+.stepper .circle.completed {
+  background: #28a745 !important;
+  border-color: #28a745 !important;
+  color: white !important;
+}
